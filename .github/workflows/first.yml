@@ -1,11 +1,21 @@
 name: "first workflow"
-on: push
+on: 
+    push:
+    pull_request: #run this workflow after a pull request
+        branches: #defines which which branches are allowed to run the workflow on successful pull request
+            - main
+            - dev
+            - qa
+            - feature
 jobs:
     first-job:
         runs-on: ubuntu-latest
         steps:
             - name: checkout
               uses: actions/checkout@v4
+
+            - name: "setup node js in VM"
+              uses: actions/setup-node@v4
               with:
                 node-version: 24
                 cache: npm
